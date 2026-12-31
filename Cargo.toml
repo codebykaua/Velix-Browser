@@ -1,0 +1,141 @@
+[package]
+name = "gunwale"
+version = "1.0.1"
+edition = "2024"
+rust-version = "1.89"
+description = "A lightweight, minimalist desktop web browser built on the operating system's native web engine."
+license = "MIT"
+readme = "README.md"
+publish = false
+
+[features]
+# The package of the Microsoft Store (packaging/windows/make_msix.ps1): the Store updates and
+# removes it, so the browser does neither.
+store = []
+
+[dependencies]
+wry = "0.58"
+tao = "0.38"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+directories = "6"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "ansi"] }
+url = "2.5"
+percent-encoding = { version = "2", default-features = false, features = ["alloc"] }
+# History, bookmarks, downloads, zoom and favicons (bundled: no system SQLite needed).
+rusqlite = { version = "0.44", features = ["bundled", "functions"] }
+# Ad & Tracker Blocker engine (Brave's Rust matcher, MPL-2.0).
+adblock = { version = "0.13", default-features = false, features = ["full-regex-handling", "content-blocking"] }
+# Favicon downloads on the worker thread, using the OS TLS stack (no bundled crypto).
+ureq = { version = "3", default-features = false, features = ["native-tls-no-default", "gzip"] }
+image = { version = "0.25", default-features = false, features = ["png", "ico", "jpeg", "gif", "webp"] }
+# Local encrypted vault (AES-256-GCM, pure Rust, opened lazily on demand).
+aes-gcm = { version = "0.10", default-features = false, features = ["aes", "alloc", "getrandom", "zeroize"] }
+# Checks a downloaded update against the published checksums (already in the tree through `wry`).
+sha2 = { version = "0.11", default-features = false }
+base64 = { version = "0.22", default-features = false, features = ["alloc"] }
+
+# Inflates the embedded interface files (already in the tree through `png` and `flate2`).
+miniz_oxide = { version = "0.9", default-features = false, features = ["with-alloc"] }
+
+[build-dependencies]
+miniz_oxide = { version = "0.9", default-features = false, features = ["with-alloc"] }
+
+# `O_NOFOLLOW` for files in the downloads folder (already in the tree).
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.19"
+# What a script answers. The tests run the scripts of the top bar with it (already in the tree through
+# `webkit2gtk`).
+javascriptcore = { package = "javascriptcore-rs", version = "2.1" }
+webkit2gtk = { version = "3.1", features = ["v2_40"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-sys = { version = "0.60", features = ["Win32_Foundation", "Win32_Graphics_Dwm"] }
+webview2-com = "0.39"
+windows = { version = "0.62", features = [
+    "ApplicationModel",
+    "Security_Credentials_UI",
+    "Win32_System_WinRT",
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Security_Cryptography",
+    "Win32_Storage_FileSystem",
+    "Win32_Storage_Packaging_Appx",
+    "Win32_System_Com",
+    "Win32_System_Console",
+    "Win32_System_DataExchange",
+    "Win32_System_Environment",
+    "Win32_System_IO",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_System_Pipes",
+    "Win32_System_Power",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+    "Win32_UI_Controls",
+    "Win32_UI_Controls_Dialogs",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+] }
+windows-core = "0.62"
+windows-future = "0.3"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+# The menu bar.
+muda = "0.22"
+# Back to the main thread after converting the filter lists (already in the tree through `tao`).
+dispatch2 = "0.3"
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", features = ["block2", "objc2-core-graphics", "objc2-quartz-core", "NSAppearance", "NSApplication", "NSBitmapImageRep", "NSColor", "NSEvent", "NSImage", "NSImageRep", "NSOpenPanel", "NSPanel", "NSPasteboard", "NSResponder", "NSSavePanel", "NSView", "NSWindow"] }
+objc2-core-foundation = { version = "0.3", features = ["CFRunLoop"] }
+objc2-foundation = { version = "0.3", features = ["NSArray", "NSData", "NSDictionary", "NSError", "NSKeyValueObserving", "NSPropertyList", "NSString", "NSURL", "NSURLRequest", "NSUserDefaults"] }
+# The part of a page that the open sidebar covers (already in the tree through `muda`).
+objc2-quartz-core = { version = "0.3", default-features = false, features = ["std", "objc2-core-foundation", "CAGradientLayer", "CALayer", "CATransaction"] }
+objc2-web-kit = { version = "0.3", features = ["block2", "objc2-app-kit", "WKContentRuleList", "WKContentRuleListStore", "WKContentWorld", "WKDownload", "WKFrameInfo", "WKNavigationAction", "WKNavigationDelegate", "WKPreferences", "WKSnapshotConfiguration", "WKUserContentController", "WKUserScript", "WKWebView", "WKWebViewConfiguration", "WKWebsiteDataStore"] }
+
+[dev-dependencies]
+# Reference answers for `src/public_suffix.rs`; not part of the browser.
+addr = { version = "0.15", default-features = false, features = ["psl"] }
+tempfile = "3"
+
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+# Presses keys in `tests/engine.rs`.
+objc2-app-kit = { version = "0.3", features = ["NSGraphicsContext"] }
+
+[[test]]
+# Opens a window, and needs the main thread.
+name = "engine"
+harness = false
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+codegen-units = 8
+strip = "symbols"
+panic = "abort"
+
+# The request matcher runs on every resource a page loads. "z" makes it slower
+# and 3 brings no measurable gain over "s", only size.
+[profile.release.package]
+adblock = { opt-level = "s" }
+aho-corasick = { opt-level = "s" }
+flatbuffers = { opt-level = "s" }
+memchr = { opt-level = "s" }
+regex = { opt-level = "s" }
+regex-automata = { opt-level = "s" }
+seahash = { opt-level = "s" }

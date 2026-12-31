@@ -1,0 +1,1090 @@
+/* Design tokens shared by the top bar and every internal page.
+   Default Dark by default. Theme, accent, corner style and density are
+   switched at runtime through CSS custom properties and data attributes
+   on <html> — zero extra RAM, no blur, no heavy shadows, no web fonts. */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces (Default Dark) */
+  --bg-chrome: #0e1116;
+  --bg-page: #0b0e13;
+  --bg-sidebar: #101318;
+  --bg-surface: #13171f;
+  --bg-input: #141820;
+  --bg-card-inset: #10141b;
+  --bg-elevated: #1b2029;
+  --bg-hover: #1c222d;
+  --bg-active: #242b38;
+  --border-rgb: 255, 255, 255;
+  --edge: 1;
+  --border-subtle: rgba(var(--border-rgb), 0.07);
+  --border-strong: rgba(var(--border-rgb), 0.14);
+
+  /* Elevation: a hairline plus one tight shadow. Backdrops are always solid, so
+     the compositor can draw them without rastering full-window tiles. */
+  --shadow-panel: 0 0 0 1px var(--border-strong), 0 4px 10px rgba(0, 0, 0, 0.28);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.32);
+
+  /* Text */
+  --text-primary: #eef1f6;
+  --text-secondary: #99a1b0;
+  --text-tertiary: #828a98;
+
+  /* Accent (overridden from settings). --accent-rgb feeds translucent tints; --theme-accent is
+     what the theme brings along (`Theme::accent` in config.rs). */
+  --theme-accent: #5e8bff;
+  --accent: #5e8bff;
+  --accent-rgb: 94, 139, 255;
+  --accent-soft: rgba(var(--accent-rgb), 0.16);
+  /* common.js derives these three from the chosen accent and theme so every
+     accent keeps 4.5:1: text on surfaces, solid fills, and text on fills. */
+  --accent-text: #7a9fff;
+  --accent-fill: #4d72d1;
+  --accent-contrast: #ffffff;
+  --focus-ring: 0 0 0 2px rgba(var(--accent-rgb), 0.55);
+
+  /* Status */
+  --warning: #e8b45a;
+  --danger: #ff6b6b;
+  --success: #4cc38a;
+  --danger-fill: #c93c3c;
+
+  /* Tab group palette (dark themes) */
+  --group-blue: #60a5fa;
+  --group-purple: #a78bfa;
+  --group-pink: #f472b6;
+  --group-red: #f87171;
+  --group-orange: #fb923c;
+  --group-yellow: #facc15;
+  --group-green: #4ade80;
+  --group-teal: #2dd4bf;
+  --group-gray: #94a3b8;
+
+  /* Private browsing surfaces & badge */
+  --private-rgb: 157, 123, 255;
+  --private-tint: #9d7bff;
+  --private-bg: rgba(var(--private-rgb), 0.14);
+  --private-border: rgba(var(--private-rgb), 0.34);
+  --private-chrome: #13111c;
+
+  /* Modal backdrop scrim (solid alpha, never blurred) */
+  --scrim: rgba(0, 0, 0, 0.56);
+
+  /* Sleeping tabs */
+  --sleep-opacity: 0.5;
+  --sleep-dot: var(--text-secondary);
+
+  /* Shape: "balanced" by default */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 11px;
+  --radius-xl: 14px;
+  --radius-pill: 999px;
+
+  /* Type */
+  --font-sans: "Segoe UI Variable Text", system-ui, -apple-system, "Segoe UI", Inter, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-lg: 15px;
+  --text-xl: 18px;
+  --text-2xl: 22px;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Motion: short, cheap, only colour/opacity properties */
+  --ease: 120ms ease;
+
+  /* UI scale factor for internal pages */
+  --ui-scale: 1;
+}
+
+/* Curated themes (100% CSS custom properties, 0 MB extra RAM) */
+:root[data-theme="oled-black"] {
+  color-scheme: dark;
+  --bg-chrome: #000000;
+  --bg-page: #000000;
+  --bg-sidebar: #050608;
+  --bg-surface: #0c0d10;
+  --bg-input: #0e1014;
+  --bg-card-inset: #08090c;
+  --bg-elevated: #13151a;
+  --bg-hover: #17191f;
+  --bg-active: #20232b;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-primary: #f2f4f8;
+  --text-secondary: #9098a6;
+  --text-tertiary: #7b818d;
+}
+
+:root[data-theme="graphite"] {
+  color-scheme: dark;
+  --bg-chrome: #161719;
+  --bg-page: #141517;
+  --bg-sidebar: #18191c;
+  --bg-surface: #202225;
+  --bg-input: #1b1d20;
+  --bg-card-inset: #1a1b1e;
+  --bg-elevated: #26292d;
+  --bg-hover: #2a2d31;
+  --bg-active: #34383d;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --text-primary: #f0f1f3;
+  --text-secondary: #a6aab2;
+  --text-tertiary: #8d9198;
+}
+
+:root[data-theme="midnight"] {
+  color-scheme: dark;
+  --bg-chrome: #0a0f1a;
+  --bg-page: #080d17;
+  --bg-sidebar: #0c1220;
+  --bg-surface: #121a2b;
+  --bg-input: #101726;
+  --bg-card-inset: #0e1524;
+  --bg-elevated: #172136;
+  --bg-hover: #1b253b;
+  --bg-active: #24314c;
+  --border-rgb: 180, 205, 255;
+  --border-subtle: rgba(180, 205, 255, 0.09);
+  --border-strong: rgba(180, 205, 255, 0.16);
+  --text-primary: #edf2fc;
+  --text-secondary: #94a2bd;
+  --text-tertiary: #7f8ba3;
+}
+
+:root[data-theme="nord-dark"] {
+  color-scheme: dark;
+  --bg-chrome: #242933;
+  --bg-page: #222730;
+  --bg-sidebar: #262c36;
+  --bg-surface: #2e3440;
+  --bg-input: #292f3a;
+  --bg-card-inset: #272d37;
+  --bg-elevated: #353c4a;
+  --bg-hover: #3b4252;
+  --bg-active: #434c5e;
+  --border-rgb: 216, 222, 233;
+  --border-subtle: rgba(216, 222, 233, 0.09);
+  --border-strong: rgba(216, 222, 233, 0.17);
+  --text-primary: #eceff4;
+  --text-secondary: #bac4d1;
+  --text-tertiary: #9fa9bc;
+  --warning: #ebcb8b;
+  --danger: #d0979e;
+  --success: #a3be8c;
+  --theme-accent: #88c0d0;
+}
+
+:root[data-theme="clean-light"] {
+  color-scheme: light;
+  --bg-chrome: #f1f3f6;
+  --bg-page: #f6f7f9;
+  --bg-sidebar: #eef0f4;
+  --bg-surface: #ffffff;
+  --bg-input: #ffffff;
+  --bg-card-inset: #f3f5f8;
+  --bg-elevated: #ffffff;
+  --bg-hover: #e7eaf0;
+  --bg-active: #dce1ea;
+  --border-rgb: 15, 23, 42;
+  --text-primary: #14171f;
+  --text-secondary: #49515f;
+  --text-tertiary: #646c7c;
+  --warning: #93631f;
+  --danger: #c63839;
+  --success: #1e7c51;
+}
+
+/* What every light theme shares. common.js sets the polarity from the color-scheme of the theme. */
+:root[data-polarity="light"] {
+  --shadow-panel: 0 0 0 1px var(--border-strong), 0 2px 8px rgba(15, 23, 42, 0.08);
+  --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.10);
+  --accent-soft: rgba(var(--accent-rgb), 0.14);
+  --scrim: rgba(15, 23, 42, 0.42);
+  /* Tab group palette (light themes) */
+  --group-blue: #2563eb;
+  --group-purple: #7c3aed;
+  --group-pink: #db2777;
+  --group-red: #dc2626;
+  --group-orange: #ea580c;
+  --group-yellow: #ca8a04;
+  --group-green: #16a34a;
+  --group-teal: #0d9488;
+  --group-gray: #64748b;
+}
+
+:root[data-theme="catppuccin-mocha"] {
+  color-scheme: dark;
+  --bg-chrome: #181825;
+  --bg-page: #161622;
+  --bg-sidebar: #181825;
+  --bg-surface: #1e1e2e;
+  --bg-input: #1b1b29;
+  --bg-card-inset: #191926;
+  --bg-elevated: #252638;
+  --bg-hover: #2a2b3d;
+  --bg-active: #313244;
+  --border-rgb: 205, 214, 244;
+  --border-subtle: rgba(205, 214, 244, 0.08);
+  --border-strong: rgba(205, 214, 244, 0.16);
+  --text-primary: #cdd6f4;
+  --text-secondary: #a6adc8;
+  --text-tertiary: #898fa7;
+  --warning: #f9e2af;
+  --danger: #f38ba8;
+  --success: #a6e3a1;
+  --theme-accent: #cba6f7;
+}
+
+:root[data-theme="tokyo-night"] {
+  color-scheme: dark;
+  --bg-chrome: #16161e;
+  --bg-page: #13141c;
+  --bg-sidebar: #16161e;
+  --bg-surface: #1a1b26;
+  --bg-input: #181924;
+  --bg-card-inset: #161722;
+  --bg-elevated: #202333;
+  --bg-hover: #24283b;
+  --bg-active: #2f3549;
+  --border-rgb: 192, 202, 245;
+  --border-subtle: rgba(192, 202, 245, 0.08);
+  --border-strong: rgba(192, 202, 245, 0.16);
+  --text-primary: #c0caf5;
+  --text-secondary: #9aa5ce;
+  --text-tertiary: #808ab4;
+  --warning: #e0af68;
+  --danger: #f7768e;
+  --success: #9ece6a;
+  --theme-accent: #7aa2f7;
+}
+
+:root[data-theme="rose-pine"] {
+  color-scheme: dark;
+  --bg-chrome: #191724;
+  --bg-page: #161420;
+  --bg-sidebar: #191724;
+  --bg-surface: #1f1d2e;
+  --bg-input: #1c1a2a;
+  --bg-card-inset: #1a1826;
+  --bg-elevated: #252236;
+  --bg-hover: #26233a;
+  --bg-active: #312e47;
+  --border-rgb: 224, 222, 244;
+  --border-subtle: rgba(224, 222, 244, 0.09);
+  --border-strong: rgba(224, 222, 244, 0.17);
+  --text-primary: #e0def4;
+  --text-secondary: #a5a1bd;
+  --text-tertiary: #8e8aa5;
+  --warning: #f6c177;
+  --danger: #eb6f92;
+  --success: #9ccfd8;
+  --theme-accent: #c4a7e7;
+}
+
+:root[data-theme="warm-charcoal"] {
+  color-scheme: dark;
+  --bg-chrome: #171514;
+  --bg-page: #141211;
+  --bg-sidebar: #171514;
+  --bg-surface: #201d1b;
+  --bg-input: #1c1917;
+  --bg-card-inset: #1a1715;
+  --bg-elevated: #272320;
+  --bg-hover: #2a2623;
+  --bg-active: #35302c;
+  --border-rgb: 240, 234, 226;
+  --border-subtle: rgba(240, 234, 226, 0.08);
+  --border-strong: rgba(240, 234, 226, 0.16);
+  --text-primary: #f0eae2;
+  --text-secondary: #aca499;
+  --text-tertiary: #948c83;
+  --warning: #e5b567;
+  --danger: #e06c75;
+  --success: #84b887;
+  --theme-accent: #e0a872;
+}
+
+:root[data-theme="gruvbox-dark"] {
+  color-scheme: dark;
+  --bg-chrome: #1d2021;
+  --bg-page: #1a1d1e;
+  --bg-sidebar: #1d2021;
+  --bg-surface: #282828;
+  --bg-input: #232526;
+  --bg-card-inset: #202324;
+  --bg-elevated: #32302f;
+  --bg-hover: #383431;
+  --bg-active: #45403d;
+  --border-rgb: 235, 219, 178;
+  --text-primary: #ebdbb2;
+  --text-secondary: #c7b799;
+  --text-tertiary: #ada08b;
+  --warning: #fabd2f;
+  --danger: #fb7464;
+  --success: #b8bb26;
+  --theme-accent: #fe8019;
+}
+
+:root[data-theme="everforest-dark"] {
+  color-scheme: dark;
+  --bg-chrome: #232a2e;
+  --bg-page: #1f2629;
+  --bg-sidebar: #232a2e;
+  --bg-surface: #2d353b;
+  --bg-input: #272e33;
+  --bg-card-inset: #283035;
+  --bg-elevated: #343f44;
+  --bg-hover: #3a454b;
+  --bg-active: #475258;
+  --border-rgb: 211, 198, 170;
+  --text-primary: #d3c6aa;
+  --text-secondary: #b6bda6;
+  --text-tertiary: #a9b1a2;
+  --warning: #dbbc7f;
+  --danger: #eb9a9b;
+  --success: #a7c080;
+  --theme-accent: #a7c080;
+}
+
+:root[data-theme="dracula"] {
+  color-scheme: dark;
+  --bg-chrome: #21222c;
+  --bg-page: #1d1e27;
+  --bg-sidebar: #21222c;
+  --bg-surface: #282a36;
+  --bg-input: #242631;
+  --bg-card-inset: #22242e;
+  --bg-elevated: #303241;
+  --bg-hover: #363949;
+  --bg-active: #44475a;
+  --border-rgb: 248, 248, 242;
+  --text-primary: #f8f8f2;
+  --text-secondary: #bdc1da;
+  --text-tertiary: #a3abcd;
+  --warning: #f1fa8c;
+  --danger: #ff8585;
+  --success: #50fa7b;
+  --theme-accent: #bd93f9;
+}
+
+:root[data-theme="high-contrast-dark"] {
+  color-scheme: dark;
+  --bg-chrome: #000000;
+  --bg-page: #000000;
+  --bg-sidebar: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-input: #000000;
+  --bg-card-inset: #000000;
+  --bg-elevated: #141414;
+  --bg-hover: #262626;
+  --bg-active: #3a3a3a;
+  --border-rgb: 255, 255, 255;
+  --edge: 5;
+  --text-primary: #ffffff;
+  --text-secondary: #e8e8e8;
+  --text-tertiary: #d2d2d2;
+  --warning: #ffd24a;
+  --danger: #ff9c9c;
+  --success: #7dff9b;
+  --theme-accent: #ffe600;
+}
+
+:root[data-theme="catppuccin-latte"] {
+  color-scheme: light;
+  --bg-chrome: #e6e9ef;
+  --bg-page: #eff1f5;
+  --bg-sidebar: #e6e9ef;
+  --bg-surface: #f8f9fc;
+  --bg-input: #f8f9fc;
+  --bg-card-inset: #eceff4;
+  --bg-elevated: #fcfdfe;
+  --bg-hover: #dde1e9;
+  --bg-active: #ccd0da;
+  --border-rgb: 76, 79, 105;
+  --text-primary: #4c4f69;
+  --text-secondary: #565972;
+  --text-tertiary: #5c5f78;
+  --warning: #8a5a10;
+  --danger: #c20d35;
+  --success: #29731c;
+  --theme-accent: #8839ef;
+}
+
+:root[data-theme="rose-pine-dawn"] {
+  color-scheme: light;
+  --bg-chrome: #f2e9e1;
+  --bg-page: #faf4ed;
+  --bg-sidebar: #f2e9e1;
+  --bg-surface: #fffaf3;
+  --bg-input: #fffaf3;
+  --bg-card-inset: #f7f0e9;
+  --bg-elevated: #fffdf9;
+  --bg-hover: #ebe2da;
+  --bg-active: #dfd8d3;
+  --border-rgb: 87, 82, 121;
+  --text-primary: #575279;
+  --text-secondary: #5b567c;
+  --text-tertiary: #625d80;
+  --warning: #8a5709;
+  --danger: #a84760;
+  --success: #286983;
+  --theme-accent: #907aa9;
+}
+
+:root[data-theme="solarized-light"] {
+  color-scheme: light;
+  --bg-chrome: #eee8d5;
+  --bg-page: #fdf6e3;
+  --bg-sidebar: #eee8d5;
+  --bg-surface: #fffbef;
+  --bg-input: #fffbef;
+  --bg-card-inset: #f6f0dd;
+  --bg-elevated: #fffdf6;
+  --bg-hover: #e6dfca;
+  --bg-active: #d9d2bd;
+  --border-rgb: 7, 54, 66;
+  --text-primary: #073642;
+  --text-secondary: #43596a;
+  --text-tertiary: #4c6068;
+  --warning: #7e5f00;
+  --danger: #c4231f;
+  --success: #566300;
+  --theme-accent: #268bd2;
+}
+
+:root[data-theme="high-contrast-light"] {
+  color-scheme: light;
+  --bg-chrome: #ffffff;
+  --bg-page: #ffffff;
+  --bg-sidebar: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-input: #ffffff;
+  --bg-card-inset: #f7f7f7;
+  --bg-elevated: #ffffff;
+  --bg-hover: #e6e6e6;
+  --bg-active: #d0d0d0;
+  --border-rgb: 0, 0, 0;
+  --edge: 5;
+  --text-primary: #000000;
+  --text-secondary: #1c1c1c;
+  --text-tertiary: #333333;
+  --warning: #6b4200;
+  --danger: #a80000;
+  --success: #0b5a2b;
+  --theme-accent: #0037da;
+}
+
+/* The colour of a private window: a hint of it on the top bar and in its badge. */
+:root[data-private-tint="violet"] {
+  --private-rgb: 157, 123, 255;
+  --private-tint: #9d7bff;
+  --private-chrome: #13111c;
+}
+
+:root[data-private-tint="slate"] {
+  --private-rgb: 148, 166, 190;
+  --private-tint: #94a6be;
+  --private-chrome: #12161c;
+}
+
+:root[data-private-tint="indigo"] {
+  --private-rgb: 129, 145, 255;
+  --private-tint: #8191ff;
+  --private-chrome: #101322;
+}
+
+:root[data-private-tint="amber"] {
+  --private-rgb: 240, 180, 90;
+  --private-tint: #f0b45a;
+  --private-chrome: #1a150d;
+}
+
+:root[data-private-tint="theme"] {
+  --private-rgb: var(--accent-rgb);
+  --private-tint: var(--accent-text);
+  --private-chrome: var(--bg-chrome);
+}
+
+:root[data-polarity="light"][data-private-tint="violet"] {
+  --private-rgb: 108, 71, 217;
+  --private-tint: #6c47d9;
+  --private-chrome: #efecf8;
+}
+
+:root[data-polarity="light"][data-private-tint="slate"] {
+  --private-rgb: 71, 90, 116;
+  --private-tint: #475a74;
+  --private-chrome: #e9edf2;
+}
+
+:root[data-polarity="light"][data-private-tint="indigo"] {
+  --private-rgb: 64, 80, 200;
+  --private-tint: #4050c8;
+  --private-chrome: #eaedfa;
+}
+
+:root[data-polarity="light"][data-private-tint="amber"] {
+  --private-rgb: 138, 90, 16;
+  --private-tint: #8a5a10;
+  --private-chrome: #f8f0e2;
+}
+
+/* Border intensity. `--edge` makes the lines of the high contrast themes stronger. */
+:root[data-borders="none"] {
+  --border-subtle: transparent;
+  --border-strong: transparent;
+}
+
+:root[data-borders="subtle"] {
+  --border-subtle: rgba(var(--border-rgb), calc(0.08 * var(--edge)));
+  --border-strong: rgba(var(--border-rgb), calc(0.15 * var(--edge)));
+}
+
+:root[data-borders="crisp"] {
+  --border-subtle: rgba(var(--border-rgb), calc(0.17 * var(--edge)));
+  --border-strong: rgba(var(--border-rgb), calc(0.30 * var(--edge)));
+}
+
+:root[data-borders="strong"] {
+  --border-subtle: rgba(var(--border-rgb), calc(0.28 * var(--edge)));
+  --border-strong: rgba(var(--border-rgb), calc(0.46 * var(--edge)));
+}
+
+:root[data-polarity="light"][data-borders="subtle"] {
+  --border-subtle: rgba(var(--border-rgb), calc(0.09 * var(--edge)));
+  --border-strong: rgba(var(--border-rgb), calc(0.18 * var(--edge)));
+}
+
+:root[data-polarity="light"][data-borders="crisp"] {
+  --border-subtle: rgba(var(--border-rgb), calc(0.18 * var(--edge)));
+  --border-strong: rgba(var(--border-rgb), calc(0.32 * var(--edge)));
+}
+
+:root[data-polarity="light"][data-borders="strong"] {
+  --border-subtle: rgba(var(--border-rgb), calc(0.32 * var(--edge)));
+  --border-strong: rgba(var(--border-rgb), calc(0.52 * var(--edge)));
+}
+
+/* UI font stacks (OS-installed only, zero web fonts) */
+:root[data-font="system"] {
+  --font-sans: "Segoe UI Variable Text", system-ui, -apple-system, "Segoe UI", Inter, sans-serif;
+}
+
+:root[data-font="sans"] {
+  --font-sans: "Segoe UI", "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+}
+
+:root[data-font="geometric"] {
+  --font-sans: "Avenir Next", Avenir, "Century Gothic", "Tw Cen MT", "Trebuchet MS", system-ui, sans-serif;
+}
+
+:root[data-font="mono"] {
+  --font-sans: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+/* Motion preferences */
+:root[data-motion="smooth"] {
+  --ease: 120ms ease;
+}
+
+:root[data-motion="snappy"] {
+  --ease: 60ms ease;
+}
+
+:root[data-motion="reduced"] {
+  --ease: 90ms linear;
+}
+
+:root[data-motion="off"],
+:root[data-energy-saver="true"] {
+  --ease: 0ms;
+}
+
+/* UI scale tokens (safe for fixed chrome heights; pages may also opt into --ui-scale) */
+:root[data-ui-scale="90"] {
+  --ui-scale: 0.9;
+  --text-xs: 10px;
+  --text-sm: 11px;
+  --text-md: 12px;
+  --text-lg: 13.5px;
+  --text-xl: 16px;
+  --text-2xl: 20px;
+}
+
+:root[data-ui-scale="95"] {
+  --ui-scale: 0.95;
+  --text-xs: 10.5px;
+  --text-sm: 11.5px;
+  --text-md: 12.5px;
+  --text-lg: 14px;
+  --text-xl: 17px;
+  --text-2xl: 21px;
+}
+
+:root[data-ui-scale="100"] {
+  --ui-scale: 1;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-lg: 15px;
+  --text-xl: 18px;
+  --text-2xl: 22px;
+}
+
+:root[data-ui-scale="105"] {
+  --ui-scale: 1.05;
+  --text-xs: 11.5px;
+  --text-sm: 12.5px;
+  --text-md: 13.5px;
+  --text-lg: 16px;
+  --text-xl: 19px;
+  --text-2xl: 23px;
+}
+
+:root[data-ui-scale="110"] {
+  --ui-scale: 1.1;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14.5px;
+  --text-lg: 16.5px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+}
+
+:root[data-ui-scale="120"] {
+  --ui-scale: 1.2;
+  --text-xs: 13px;
+  --text-sm: 14.5px;
+  --text-md: 15.5px;
+  --text-lg: 18px;
+  --text-xl: 21.5px;
+  --text-2xl: 26px;
+}
+
+:root[data-corners="sharp"] {
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-pill: 0px;
+}
+
+:root[data-corners="subtle"] {
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+}
+
+:root[data-corners="rounded"] {
+  --radius-xs: 5px;
+  --radius-sm: 9px;
+  --radius: 12px;
+  --radius-lg: 15px;
+  --radius-xl: 20px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3,
+p,
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: default;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: rgba(var(--accent-rgb), 0.35);
+}
+
+svg.icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Transparent Velix brand mark, shared by internal pages. */
+.ship-mark {
+  display: inline-block;
+  flex: none;
+  background: url("/assets/ship-mark.svg") center / contain no-repeat;
+}
+.ship-mark.small {
+  background-image: url("/assets/ship-mark-small.svg");
+}
+
+/* ---------- Shared Custom Form Controls ---------- */
+
+/* Precision Range Slider (zero raw OS blue slider) */
+input[type="range"],
+input[type="range"].mb-range {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    to right,
+    var(--accent) 0%,
+    var(--accent) var(--range-pct, 50%),
+    var(--bg-active) var(--range-pct, 50%),
+    var(--bg-active) 100%
+  );
+  cursor: pointer;
+}
+
+input[type="range"]:focus-visible,
+input[type="range"].mb-range:focus-visible {
+  box-shadow: none;
+}
+
+input[type="range"]::-webkit-slider-thumb,
+input[type="range"].mb-range::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 0 0 1px var(--border-strong);
+  cursor: pointer;
+  transition: transform var(--dur-fast, 140ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+input[type="range"]:hover:not(:disabled)::-webkit-slider-thumb,
+input[type="range"]:active:not(:disabled)::-webkit-slider-thumb,
+input[type="range"].mb-range:hover:not(:disabled)::-webkit-slider-thumb,
+input[type="range"].mb-range:active:not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+input[type="range"]:focus-visible::-webkit-slider-thumb,
+input[type="range"].mb-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 1px var(--border-strong), var(--focus-ring);
+}
+
+input[type="range"]::-moz-range-track,
+input[type="range"].mb-range::-moz-range-track {
+  height: 4px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+}
+
+input[type="range"]::-moz-range-thumb,
+input[type="range"].mb-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 0 0 1px var(--border-strong);
+  cursor: pointer;
+  transition: transform var(--dur-fast, 140ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+input[type="range"]:hover:not(:disabled)::-moz-range-thumb,
+input[type="range"]:active:not(:disabled)::-moz-range-thumb,
+input[type="range"].mb-range:hover:not(:disabled)::-moz-range-thumb,
+input[type="range"].mb-range:active:not(:disabled)::-moz-range-thumb {
+  transform: scale(1.12);
+}
+
+input[type="range"]:focus-visible::-moz-range-thumb,
+input[type="range"].mb-range:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 1px var(--border-strong), var(--focus-ring);
+}
+
+input[type="range"]:disabled,
+input[type="range"].mb-range:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Refined Toggle Switch (34x19px track, 13px knob) */
+input[type="checkbox"].switch {
+  position: relative;
+  width: 34px;
+  height: 19px;
+  flex: none;
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--bg-active);
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+  transition: background-color var(--ease), border-color var(--ease);
+}
+
+input[type="checkbox"].switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  transition:
+    transform var(--dur-fast, 140ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    background-color var(--ease);
+}
+
+input[type="checkbox"].switch:hover:not(:disabled) {
+  border-color: rgba(var(--border-rgb), 0.26);
+}
+
+input[type="checkbox"].switch:hover:not(:disabled)::after {
+  background: var(--text-primary);
+}
+
+input[type="checkbox"].switch:active:not(:disabled)::after {
+  transform: scale(0.92);
+}
+
+input[type="checkbox"].switch:checked {
+  background: var(--accent-fill);
+  border-color: transparent;
+}
+
+input[type="checkbox"].switch:checked::after {
+  transform: translateX(15px);
+  background: var(--accent-contrast);
+}
+
+input[type="checkbox"].switch:checked:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+input[type="checkbox"].switch:checked:hover:not(:disabled)::after {
+  background: var(--accent-contrast);
+}
+
+input[type="checkbox"].switch:checked:active:not(:disabled)::after {
+  transform: translateX(15px) scale(0.92);
+}
+
+input[type="checkbox"].switch:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+input[type="checkbox"].switch:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- Refined Scrollbars ---------- */
+
+/* Not the standard properties: setting them turns these rules off, and WebKitGTK
+   then draws an expanding bar on top of the buttons at the right edge. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* High contrast of Windows. The system would paint over every colour and leave out the shadows, and
+   with them the focus and what is chosen. Everything here is drawn from tokens, so they take the
+   colours of the system instead. `!important`: common.js writes some of them on <html>. */
+@media (forced-colors: active) {
+  :root {
+    forced-color-adjust: none;
+    color-scheme: light dark !important;
+    --bg-chrome: Canvas !important;
+    --bg-page: Canvas !important;
+    --bg-sidebar: Canvas !important;
+    --bg-surface: Canvas !important;
+    --bg-input: Canvas !important;
+    --bg-card-inset: Canvas !important;
+    --bg-elevated: Canvas !important;
+    --bg-hover: color-mix(in srgb, Highlight 22%, Canvas) !important;
+    --bg-active: color-mix(in srgb, Highlight 40%, Canvas) !important;
+    --border-subtle: CanvasText !important;
+    --border-strong: CanvasText !important;
+    --shadow-panel: 0 0 0 1px CanvasText !important;
+    --shadow-card: 0 0 0 1px CanvasText !important;
+    --text-primary: CanvasText !important;
+    --text-secondary: CanvasText !important;
+    --text-tertiary: CanvasText !important;
+    --theme-accent: Highlight !important;
+    --accent: Highlight !important;
+    --accent-soft: color-mix(in srgb, Highlight 40%, Canvas) !important;
+    --accent-text: LinkText !important;
+    --accent-fill: Highlight !important;
+    --accent-contrast: HighlightText !important;
+    --focus-ring: 0 0 0 3px Highlight !important;
+    --warning: CanvasText !important;
+    --danger: CanvasText !important;
+    --success: CanvasText !important;
+    --private-tint: CanvasText !important;
+    --private-bg: Canvas !important;
+    --private-border: CanvasText !important;
+    --private-chrome: Canvas !important;
+    --sleep-opacity: 0.75 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- Pages to start from (New Tab drawer, Settings) ---------- */
+.preset-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 6px 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+.preset-card:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-hover);
+}
+
+.preset-card:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.preset-card.selected {
+  border-color: var(--accent);
+}
+
+.preset-art {
+  width: 100%;
+  margin-bottom: 6px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  color: var(--text-secondary);
+  fill: currentColor;
+  fill-opacity: 0.42;
+}
+
+.art-strong {
+  fill: var(--text-primary);
+  fill-opacity: 0.85;
+}
+
+.art-field {
+  fill: none;
+  stroke: var(--accent);
+}
+
+.art-faint {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.34;
+}
+
+.preset-name {
+  padding: 0 4px;
+  overflow: hidden;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preset-note {
+  padding: 0 4px;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
